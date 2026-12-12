@@ -1,8 +1,284 @@
 <!DOCTYPE html>
-<html>
-<head><title>Hussain Khalid - CI/CD v2</title></head>
-<body style="font-family: Arial; text-align: center; margin-top: 60px; background-color: #e8f4fd;">
-    <h1>Hussain Khalid - Version 2 Updated Automatically!</h1>
-    <p>GitHub Commit - Jenkins - SonarQube - Docker Live</p>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hussain Khalid | Automated Cloud CI/CD Pipeline</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(17, 25, 40, 0.78);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-purple: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, var(--bg-dark) 55%),
+                        radial-gradient(circle at bottom left, #064e3b, var(--bg-dark) 50%);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+        }
+
+        .container {
+            max-width: 1020px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px 36px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        .pulse-dot {
+            width: 9px;
+            height: 9px;
+            background-color: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .repo-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 8px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .repo-pill:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 30%, #38bdf8 75%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            max-width: 720px;
+            margin-bottom: 34px;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .stage-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px 18px;
+            transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .stage-step {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 6px;
+        }
+
+        .stage-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .stage-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            padding-top: 24px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .meta-item {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .meta-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer span {
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="status-badge">
+                <span class="pulse-dot"></span>
+                PIPELINE ACTIVE &amp; AUTO-DEPLOYED
+            </div>
+            <a class="repo-pill" href="https://github.com/heyyyhussain/hussain-cicd-app" target="_blank" rel="noopener">
+                github.com/heyyyhussain/hussain-cicd-app &nearr;
+            </a>
+        </div>
+
+        <div class="hero">
+            <h1>Hussain Khalid</h1>
+            <p>
+                End-to-End Automated DevOps CI/CD Pipeline on AWS EC2. Every push to the <strong>main</strong> branch triggers a webhook build, runs static code analysis, packages an Alpine Nginx container, and ships zero-downtime updates automatically.
+            </p>
+        </div>
+
+        <div class="section-label">Automated Delivery Architecture</div>
+        <div class="pipeline-grid">
+            <div class="stage-card">
+                <div class="stage-step">STAGE 01 &bull; SOURCE</div>
+                <div class="stage-title">GitHub Webhook</div>
+                <div class="stage-desc">Instant push event trigger from <code>main</code> branch to Jenkins CI.</div>
+            </div>
+            <div class="stage-card">
+                <div class="stage-step">STAGE 02 &bull; ORCHESTRATE</div>
+                <div class="stage-title">Jenkins Pipeline</div>
+                <div class="stage-desc">Declarative Groovy pipeline managing checkout, scan, and SSH deploy.</div>
+            </div>
+            <div class="stage-card">
+                <div class="stage-step">STAGE 03 &bull; QUALITY</div>
+                <div class="stage-title">SonarQube Scan</div>
+                <div class="stage-desc">Automated static analysis &amp; quality gate verification before release.</div>
+            </div>
+            <div class="stage-card">
+                <div class="stage-step">STAGE 04 &bull; PACKAGE</div>
+                <div class="stage-title">Docker Build</div>
+                <div class="stage-desc">Lightweight <code>nginx:alpine</code> container built fresh on every commit.</div>
+            </div>
+            <div class="stage-card">
+                <div class="stage-step">STAGE 05 &bull; HOSTING</div>
+                <div class="stage-title">AWS EC2 Live</div>
+                <div class="stage-desc">Containerized production deployment exposed on Port 8081.</div>
+            </div>
+        </div>
+
+        <div class="meta-grid">
+            <div class="meta-item">
+                <div class="meta-label">CI/CD Engine</div>
+                <div class="meta-value">Jenkins 2.x + SSH Agent</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Code Analysis</div>
+                <div class="meta-value">SonarQube Community</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Runtime Stack</div>
+                <div class="meta-value">Docker + Nginx Alpine</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Deployment Mode</div>
+                <div class="meta-value">Zero-Click Git Push</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Engineered &amp; Deployed by <span>Hussain Khalid</span> &bull; Automated CI/CD Showcase
+        </div>
+    </div>
 </body>
 </html>
