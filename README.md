@@ -1,6 +1,6 @@
-# Automated Cloud CI/CD Pipeline (`hussain-cicd-app`)
+# Automated Cloud CI/CD Pipeline (`ahsan-cicd-pipeline`)
 
-End-to-end automated CI/CD pipeline built and deployed on **AWS EC2** by **Hussain Khalid**.
+End-to-end automated CI/CD release pipeline built and deployed on **AWS EC2** by **Ahsan Saleem**.
 
 ## Architecture Flow
 
